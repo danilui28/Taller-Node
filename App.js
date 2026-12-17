@@ -15,3 +15,16 @@ app.post('/laptops', (req, res)=>{
     laptops.push(req.body);
     res.send(req.body);
 })
+
+app.get('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+    console.log("Consultar datos por id");
+    const laptopEncontrada = laptops.find((laptop) => laptop.id == id);
+    if(laptopEncontrada) {
+        res.send(laptopEncontrada);
+    } else {
+        return res.status(404).json({"Mensaje ": "Laptop no encontrada"});
+    }
+    
+})
+
