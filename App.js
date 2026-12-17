@@ -28,3 +28,22 @@ app.get('/laptops/:id', (req, res) => {
     
 })
 
+app.put('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+    console.log("Actualizar datos de la laptop");
+    const laptopEncontrada = laptops.find((laptop) => laptop.id == id);
+    if(!req.body.marca){
+        return res.status(400).json({"Mensaje ": "Faltan datos requeridos"});
+    }
+    if(laptopEncontrada) {
+        laptopEncontrada.marca = req.body.marca;
+        laptopEncontrada.procesador = req.body.procesador;
+        laptopEncontrada.memoria = req.body.memoria;
+        laptopEncontrada.disco = req.body.disco;
+        res.send(laptopEncontrada);
+    } else {
+        return res.status(404).json({"Mensaje ": "Laptop no encontrada"});
+    }
+    
+})
+
