@@ -60,3 +60,12 @@ app.delete('/laptops/:id', (req, res) => {
     
 })
 
+app.get('/laptops', (req, res) => {
+    console.log("Consultar todos los datos");
+    console.log(req.body);
+    res.send(laptops);
+})
+
+app.listen(port, ()=>{
+    console.log("Servidor iniciado correctamente en el puerto " + port);
+})
